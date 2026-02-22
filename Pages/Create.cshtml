@@ -1,0 +1,63 @@
+﻿@page
+@model _02_razor.Pages.CreateModel
+
+@{
+    ViewData["Title"] = "Crear";
+}
+
+<h1>Crear</h1>
+
+<h4>Persona</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Persona.Nombre" class="control-label"></label>
+                <input asp-for="Persona.Nombre" class="form-control" aria-required="true" />
+                <span asp-validation-for="Persona.Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Persona.Ap1" class="control-label"></label>
+                <input asp-for="Persona.Ap1" class="form-control" />
+                <span asp-validation-for="Persona.Ap1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Persona.Ap2" class="control-label"></label>
+                <input asp-for="Persona.Ap2" class="form-control" />
+                <span asp-validation-for="Persona.Ap2" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Persona.FechaNacimiento" class="control-label"></label>
+                <input asp-for="Persona.FechaNacimiento" class="form-control" aria-required="true" />
+                <span asp-validation-for="Persona.FechaNacimiento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Persona.Genero" class="control-label"></label>
+                <select asp-for="Persona.Genero" asp-items="Model.Generos" class="form-control" aria-required="true"></select>
+                <span asp-validation-for="Persona.Genero" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Persona.Estado" class="control-label"></label>
+                <select asp-for="Persona.Estado" asp-items="Model.Estados" class="form-control" aria-required="true"></select>
+                <span asp-validation-for="Persona.Estado" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

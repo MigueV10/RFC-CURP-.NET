@@ -1,0 +1,45 @@
+﻿@page
+@model _02_razor.Pages.DeleteModel
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Confirmas que deseas eliminar este registro?</h3>
+<div>
+    <h4>Persona</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Persona.Nombre)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Persona.Nombre)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Persona.Ap1)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Persona.Ap1)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Persona.Ap2)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Persona.Ap2)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Persona.FechaNacimiento)</dt>
+        <dd class="col-sm-9">@Model.Persona.FechaNacimiento.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Persona.Genero)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Persona.Genero)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Persona.Estado)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Persona.Estado)</dd>
+
+        <dt class="col-sm-3">RFC</dt>
+        <dd class="col-sm-9">@Model.Persona.RFC()</dd>
+
+        <dt class="col-sm-3">CURP</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Persona.CURP)</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Persona.ID" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a asp-page="./Index">Volver a la lista</a>
+    </form>
+</div>

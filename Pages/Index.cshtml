@@ -1,0 +1,55 @@
+﻿@page
+@model _02_razor.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<h1>Listado</h1>
+
+<p>
+    <a asp-page="Create">Crear nuevo</a>
+</p>
+
+@if (Model.Persona.Count == 0)
+{
+    <p>No hay registros capturados.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre(s)</th>
+                <th>Primer apellido</th>
+                <th>Segundo apellido</th>
+                <th>F. Nacimiento</th>
+                <th>Género</th>
+                <th>Estado</th>
+                <th>RFC</th>
+                <th>CURP</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Persona)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                <td>@Html.DisplayFor(modelItem => item.Ap1)</td>
+                <td>@Html.DisplayFor(modelItem => item.Ap2)</td>
+                <td>@item.FechaNacimiento.ToString("yyyy-MM-dd")</td>
+                <td>@Html.DisplayFor(modelItem => item.Genero)</td>
+                <td>@Html.DisplayFor(modelItem => item.Estado)</td>
+                <td>@item.RFC()</td>
+                <td>@Html.DisplayFor(modelItem => item.CURP)</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID">Editar</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Detalle</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Eliminar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
