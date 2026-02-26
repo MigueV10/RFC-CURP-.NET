@@ -2,11 +2,13 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using _02_razor.Extra;
+using System.Diagnostics.CodeAnalysis;
 
 namespace _02_razor.Models
 {
     public class Persona : IValidatableObject
     {
+        [Key]
         public int ID { get; set; }
 
         [DisplayName("Nombre(s)")]
@@ -44,10 +46,28 @@ namespace _02_razor.Models
 
         public enum Generos
         {
-            Masculino = 'H',
-            Femenino = 'M',
-            Indefinido = 'X'
+            Masculino,
+            Femenino, 
+            Indefinido 
         }
+        public string getGenero(Generos g)
+        {
+            switch(g)
+            {
+                case Generos.Masculino:
+                    return "H";
+                case Generos.Femenino:
+                    return "M";
+                default: 
+                    return "X"; // Indefinido
+
+            }
+
+        }
+        [StringLength(2, ErrorMessage = "Longitud del estado invalido")]
+        [NotNull]
+        [Required(ErrorMessage = "El estado es obligatorio", AllowEmptyStrings = false)]
+
 
         public static readonly Dictionary<string, string> Estados = new()
         {

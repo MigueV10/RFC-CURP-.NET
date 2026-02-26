@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace _02_razor.Migrations
 {
     /// <inheritdoc />
-    public partial class Primera : Migration
+    public partial class Inicial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,8 +18,8 @@ namespace _02_razor.Migrations
                     ID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Nombre = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    Ap1 = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    Ap2 = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Ap1 = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    Ap2 = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                     FechaNacimiento = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Genero = table.Column<int>(type: "int", nullable: false),
                     Estado = table.Column<string>(type: "nvarchar(max)", nullable: false),

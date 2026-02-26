@@ -7,6 +7,91 @@ namespace _02_razor.Extra
 {
     public static class ReglasRFC
     {
+        private static readonly HashSet<string> PalabrasAltisonantes = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "BACA",
+            "BUEI",
+            "BUEY",
+            "CACA",
+            "CACO",
+            "CAGA",
+            "CAGO",
+            "CAKA",
+            "CAKO",
+            "COGE",
+            "COGI",
+            "COJA",
+            "COJE",
+            "COJI",
+            "COJO",
+            "COLA",
+            "CONE",
+            "CONO",
+            "COLO",
+            "CULO",
+            "FEOA",
+            "FETO",
+            "GUEI",
+            "GUEY",
+            "JETA",
+            "JOTO",
+            "KACA",
+            "KACO",
+            "KAGA",
+            "KAGO",
+            "KAKA",
+            "KAKO",
+            "KOGE",
+            "KOGI",
+            "KOJA",
+            "KOJE",
+            "KOJI",
+            "KOJO",
+            "KOLA",
+            "KONO",
+            "KULO",
+            "LILO",
+            "LOCA",
+            "LOCO",
+            "LOKA",
+            "LOKO",
+            "MAME",
+            "MAMO",
+            "MEAR",
+            "MEAS",
+            "MEON",
+            "MIAR",
+            "MION",
+            "MOCO",
+            "MOKO",
+            "MULA",
+            "MULO",
+            "NACA",
+            "NACO",
+            "PEDA",
+            "PEDO",
+            "PENE",
+            "PIPI",
+            "PITO",
+            "POPO",
+            "PUTA",
+            "PUTO",
+            "QULO",
+            "RATA",
+            "ROBA",
+            "ROBE",
+            "ROBO",
+            "RUIN",
+            "SINO",
+            "TOHR",
+            "VACA",
+            "VAGA",
+            "VAGO",
+            "VUEI",
+            "VUEY",
+            "WUEI",
+            "WUEY"
+        };
         private static readonly Dictionary<char, int> ValoresAnexoI = new()
         {
             [' '] = 0,
@@ -258,8 +343,11 @@ namespace _02_razor.Extra
             var ap2 = LimpiarTextoNominal(ap2Raw);
             var nombre = NombreParaClave(nombreRaw);
 
+            var clave = $"{PrimeraLetra(ap1)}{PrimeraVocalInterna(ap1)}{PrimeraLetra(ap2)}{PrimeraLetra(nombre)}";
+            clave = AjustarAltisonante(clave);
+
             var baseCurp =
-                $"{PrimeraLetra(ap1)}{PrimeraVocalInterna(ap1)}{PrimeraLetra(ap2)}{PrimeraLetra(nombre)}" +
+                $"{clave}" +
                 $"{fecha:yyMMdd}{(char)genero}{estado}" +
                 $"{PrimeraConsonanteInterna(ap1)}{PrimeraConsonanteInterna(ap2)}{PrimeraConsonanteInterna(nombre)}";
 
@@ -388,16 +476,34 @@ namespace _02_razor.Extra
             return 'X';
         }
 
-        private static char DigitoDiferenciador(DateTime fecha, string baseCurp)
+        private static char DigitoDiferenciador(DateTime fecha, string _)
         {
-            var hash = Semilla(baseCurp);
             if (fecha.Year < 2000)
             {
-                return (char)('0' + (hash % 10));
+                return '0';
             }
 
-            const string letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-            return letras[hash % letras.Length];
+            return 'A';
+        }
+
+        private static string AjustarAltisonante(string clave)
+        {
+            if (!PalabrasAltisonantes.Contains(clave))
+            {
+                return clave;
+            }
+
+            var chars = clave.ToCharArray();
+            for (var i = 0; i < chars.Length; i++)
+            {
+                if ("AEIOU".Contains(chars[i]))
+                {
+                    chars[i] = 'X';
+                    break;
+                }
+            }
+
+            return new string(chars);
         }
 
         private static char DigitoVerificadorCurp(string curp17)
